@@ -1,1 +1,1 @@
-Genericsの<? extends T> and <? super T>
+Genericsの<? super T>
