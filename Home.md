@@ -28,3 +28,19 @@ clist.add(new Child()); // コンパイルエラー
 その後値を代入するような目的では使わない(使えない)．
 
 では，どこで使うかというと，**暗黙的な代入が行われるメソッド呼び出しの引数**で用いる．
+次の例を考える．
+```
+static void main() {
+  List<Parent> plist = new ArrayList<>(); // いくつかParentオブジェクトが代入されていると仮定
+  List<Child>  clist = new ArrayList<>();　// いくつかChildオブジェクトが代入されていると仮定
+  foo(plist); // OK
+  foo(clist); // コンパイルエラー
+}
+
+static void foo(List<Parent> arg) {
+...
+}
+```
+この例では，`foo(clist)`の呼び出しで，`arg = clist`が暗黙のうちに行われる．そして，ジェネリック型は共変ではないため，
+これまでの例と同じように`plist = clist`は許されない
+
