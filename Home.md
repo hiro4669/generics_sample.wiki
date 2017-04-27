@@ -1,2 +1,1 @@
-Welcome to the generics_sample wiki!
-Test
+Genericsの<? extends T> and <? super T>
