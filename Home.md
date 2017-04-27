@@ -4,4 +4,6 @@ Javaのジェネリクス型は共変ではないため，型引数に指定す�
 
 ```
 List<Parent> plist = new ArrayList<>();
+List<Child>  clist = new ArrayList<>();
+plist = clist/ // コンパイルエラー
 ```
