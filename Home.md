@@ -8,9 +8,19 @@ List<Child>  clist = new ArrayList<>();
 plist = clist/ // コンパイルエラー
 ```
 この制約を緩めるために，Javaではワイルドカード(?)を使うことができる．
-`abc`
-<http://www.yahoo.co.jp>
+ワイルドカードを使うと，以下のようなコードはコンパイル可能となる．
 
 ```
-asdfad
+List<Parent> plist = new ArrayList<>();
+List<Child>  clist = new ArrayList<>();
+List<?> anylist = plist; 
+List<?> anylist = clist;
 ```
+コンパイルエラーにはならない．ただし，ワイルドカードを使うと，値が代入できないという問題が生じる．
+例えば，
+```
+List<Child>  clist = new ArrayList<>();
+List<?> anylist = clist;
+clist.add(new Child()); // コンパイルエラー
+```
+これは，?を使った時点でどんな型のオブジェクトが代入されるか不明になるためで，型安全でなくなるからである．
