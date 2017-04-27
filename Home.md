@@ -9,3 +9,4 @@ plist = clist/ // コンパイルエラー
 ```
 この制約を緩めるために，Javaではワイルドカード(?)を使うことができる．
 `abc`
+<http://www.yahoo.co.jp>
