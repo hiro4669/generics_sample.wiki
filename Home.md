@@ -42,5 +42,25 @@ static void foo(List<Parent> arg) {
 }
 ```
 この例では，`foo(clist)`の呼び出しで，`arg = clist`が暗黙のうちに行われる．そして，ジェネリック型は共変ではないため，
-これまでの例と同じように`plist = clist`は許されない
+これまでの例と同じように`plist = clist`は許されない.
+そこで，ワイルドカードを用いて定義してみると
+
+```
+static void main() {
+  List<Parent> plist = new ArrayList<>(); // いくつかParentオブジェクトが代入されていると仮定
+  List<Child>  clist = new ArrayList<>();　// いくつかChildオブジェクトが代入されていると仮定
+  foo(plist); // OK
+  foo(clist); // OK
+}
+
+static void foo(List<?> arg) {
+   for (Object o : arg) { ... }
+}
+```
+このように，エラーにならない．しかし，ワイルドカードは型が決定できないので，`foo`の中でListのオブジェクトを使った処理は
+Object型のみ許される．つまり，Objectに定義してあるメソッドしか呼び出すことができない．
+もし，特定のクラスのクラスのメソッドを呼び出すには**ダウンキャスト**するしかない．
+この例では，ParentとChildに継承関係があるので，Parent型として扱えばChildでも問題ない．
+これを実現するには，**ダウンキャスト**するしかない．これではジェネリクス導入の意味がない．
+
 
