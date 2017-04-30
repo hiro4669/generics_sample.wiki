@@ -87,3 +87,40 @@ static void foo(List<? extends Parent> arg) {
 ### <? super T>
 上限の逆で，下限境界と言うものも存在する．上限と比較すると，下限はどういう場合に使ったら良いのか直感的ではない．そこで，以下の例を考える．
 
+```
+public class Box<T> {
+    private T v;
+	
+    T get() {
+	return v;
+    }
+    void put(T v) {
+	this.v = v;
+    }
+
+    void put(Box<T> box) {
+	this.v = box.get();
+    }	
+    void applyConsumerBad(Consumer<T> consumer) {
+	consumer.apply(v);
+    }	
+}
+
+public interface Consumer<T> {
+	public void apply(T value);
+}
+
+public class IntConsumer implements Consumer<Integer> {
+	public void apply(Integer i) {
+		System.out.println("apply Int = " + (i+i));
+	}
+}
+
+public class NumberConsumer implements Consumer<Number> {
+	public void apply(Number n) {
+		System.out.println("apply number = " + n.doubleValue());
+	}
+}
+
+```
+
