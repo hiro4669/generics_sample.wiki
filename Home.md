@@ -101,7 +101,7 @@ public class Box<T> {
     void put(Box<T> box) {
 	this.v = box.get();
     }	
-    void applyConsumerBad(Consumer<T> consumer) {
+    void applyConsumer(Consumer<T> consumer) {
 	consumer.apply(v);
     }	
 }
@@ -142,3 +142,6 @@ public static void bar(Box<Integer> intBox, IntConsumer ic, NumberConsumer nc) {
 }
 ```
 ここでは，`Box<Integer>`とし，`bar`メソッドでは，`Box<Integer>`と`IntConsumer`, `NumberConsumer`を引数にとって`Box`の`applyConsumer`を呼び出そうとしている．
+`applyConsumer(Consumer<T> consumer)`であり，現在`Box<Integer>`であるから，`applyConsumer`に許されるのは`Consumer<Integer>`だけである．そのため，`applyConsumer(nc)`はコンパイルエラーになる．
+
+この制約を緩めるためには，`applyConsumer`の引数にワイルドカードを用いることであるが，ここで下限境界を利用する．
