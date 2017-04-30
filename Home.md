@@ -68,3 +68,18 @@ Object型のみ許される．つまり，Objectに定義してあるメソッ�
 
 
 ### <? extends T>
+先の例を上限境界を用いて書き直すと以下のようになる．
+```
+static void main() {
+  List<Parent> plist = new ArrayList<>(); // いくつかParentオブジェクトが代入されていると仮定
+  List<Child>  clist = new ArrayList<>();　// いくつかChildオブジェクトが代入されていると仮定
+  foo(plist); // OK
+  foo(clist); // OK
+}
+
+static void foo(List<? extends Parent> arg) {
+   for (Parent p : arg) { ... // Parentを前提とした処理 }
+}
+```
+この例では，`List<? extends Parent>`として，どんな方かわからないけど，少なくとも`Parent`を継承していることを保証する．
+その結果，`foo`メソッドの中では，Listから取り出すオブジェクトを`Parent`として扱うことができる．
