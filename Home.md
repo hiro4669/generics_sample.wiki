@@ -123,4 +123,22 @@ public class NumberConsumer implements Consumer<Number> {
 }
 
 ```
+これらを使って，以下のようなコードを書く．
 
+```
+public static void main(String ...args) {
+	Box<Integer> ibox = new Box<>();
+	ibox.put(1);
+	IntConsumer    ic = new IntConsumer();
+	NumberConsumer nc = new NumberConsumer();
+	
+	bar(ibox, ic, nc);
+}
+
+
+public static void bar(Box<Integer> intBox, IntConsumer ic, NumberConsumer nc) {
+	intBox.applyConsumer(ic);
+	//intBox.applyConsumer(nc); // Compile Error
+}
+```
+ここでは，`Box<Integer>`とし，`bar`メソッドでは，`Box<Integer>`と`IntConsumer`, `NumberConsumer`を引数にとって`Box`の`applyConsumer`を呼び出そうとしている．
