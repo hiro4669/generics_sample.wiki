@@ -145,3 +145,18 @@ public static void bar(Box<Integer> intBox, IntConsumer ic, NumberConsumer nc) {
 `applyConsumer(Consumer<T> consumer)`であり，現在`Box<Integer>`であるから，`applyConsumer`に許されるのは`Consumer<Integer>`だけである．そのため，`applyConsumer(nc)`はコンパイルエラーになる．
 
 この制約を緩めるためには，`applyConsumer`の引数にワイルドカードを用いることであるが，ここで下限境界を利用する．
+今一度この`applyConsumer`の定義を見ると，
+```
+T v;
+void applyConsumer(Consumer<T> consumer) {
+    consumer.apply(v);
+}	
+```
+であり，consumerにはT型の値を用いて`apply`メソッドを呼び出している．今，`Box<Integer>`であるから，TはIntegerであり，`IntConsumer`でも，`NumberConsumer`でも`consumer.apply`がInteger型の値を許容するには，Consumerの型引数に指定する型が，**Integerかその親クラス**であればよい．従って，次のように下限境界を利用する
+
+```
+T v;
+void applyConsumer(Consumer<? super T> consumer) {
+    consumer.apply(v)
+}
+```
