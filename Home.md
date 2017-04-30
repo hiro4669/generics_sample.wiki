@@ -160,3 +160,7 @@ void applyConsumer(Consumer<? super T> consumer) {
     consumer.apply(v)
 }
 ```
+
+このように説明されると納得すると思うが，実際にAPIを定義する時にはやはり混乱する．
+ポイントは，Boxでは既にTが確定した状態で，Integerとなっている．そして，Consumerはその値を受け取って何かの処理をする(e.g., applyメソッド)．ということは，Integer型の値が`apply`に許容されるためには，Consumerの型引数はIntegerかそれの親クラスじゃなければいけない．
+ということは，`<? super Integer>`じゃなければいけなくて，従って`Consumer<? super T> consumer`としなければいけない．
